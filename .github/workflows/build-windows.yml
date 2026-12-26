@@ -157,7 +157,6 @@ jobs:
           Copy-Item -Path "$releaseDir/*" -Destination $portableDir -Recurse -Force
           Copy-Item -Path "workspace/dist/arman-vpn-core.exe" -Destination $portableDir -Force
           Copy-Item -Path "workspace/dist/arman-vpn-tun.exe" -Destination $portableDir -Force
-          # Mark portable mode
           New-Item -ItemType File -Force -Path "$portableDir/.portable" | Out-Null
           Compress-Archive -Path "$portableDir/*" -DestinationPath "out/Phoenix-VPN-v${{ steps.ver.outputs.version }}-Portable-x64.zip" -Force
 
@@ -171,12 +170,13 @@ jobs:
       - name: Build Setup installer (Windows x64)
         shell: pwsh
         run: |
+          $root = $env:GITHUB_WORKSPACE
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" `
             /DMyAppVersion="${{ steps.ver.outputs.version }}" `
-            /DSourceDir="out\Phoenix-VPN-Portable-x64" `
-            /DOutputDir="out" `
-            /DIconPath="workspace\assets\icon\phoenix_icon.ico" `
-            "workspace\windows\installer\phoenix_vpn.iss"
+            /DSourceDir="$root\out\Phoenix-VPN-Portable-x64" `
+            /DOutputDir="$root\out" `
+            /DIconPath="$root\workspace\assets\icon\phoenix_icon.ico" `
+            "$root\workspace\windows\installer\phoenix_vpn.iss"
 
       - name: Upload Windows x64 Artifacts (Setup + Portable)
         uses: actions/upload-artifact@v4
