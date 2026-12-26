@@ -20,7 +20,7 @@ env:
   UPSTREAM_REPO: "https://github.com/armanlife/arman-vpn-client.git"
   UPSTREAM_REF: "main"
   GO_VERSION: "1.23"
-  FLUTTER_VERSION: "3.27.x"
+  FLUTTER_VERSION: "3.47.x"
 
 jobs:
   build-windows-x64:
